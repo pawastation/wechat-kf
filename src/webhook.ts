@@ -6,7 +6,7 @@
  * - POST: Event notification (decrypt XML → trigger sync_msg)
  *
  * Designed to be registered on the framework's shared gateway server
- * via api.registerHttpHandler(handleWechatKfWebhook).
+ * via api.registerHttpRoute({ path, auth: "plugin", handler }).
  */
 
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -73,12 +73,13 @@ export function xmlTag(xml: string, tag: string): string | undefined {
  */
 export async function handleWechatKfWebhook(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
   const ctx = getSharedContext();
-  if (!ctx) return false;
-
   const url = req.url ?? "/";
-  const pathname = url.split("?")[0];
 
-  if (pathname !== ctx.webhookPath) return false;
+  if (!ctx) {
+    res.writeHead(503);
+    res.end("wechat-kf not ready");
+    return true;
+  }
 
   const query = parseQuery(url);
 

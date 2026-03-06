@@ -65,7 +65,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.4",
     "@types/node": "^25.3.0",
-    "openclaw": "^2026.2.21",
+    "openclaw": "2026.3.2",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   },

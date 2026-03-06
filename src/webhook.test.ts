@@ -160,19 +160,13 @@ describe("handleWechatKfWebhook", () => {
     resetMonitor();
   });
 
-  it("returns false when shared context is not set", async () => {
+  it("returns 503 when shared context is not set", async () => {
     const req = createMockReq({ url: WEBHOOK_PATH });
     const res = createMockRes();
     const handled = await handleWechatKfWebhook(req, res);
-    expect(handled).toBe(false);
-  });
-
-  it("returns false when path does not match", async () => {
-    setSharedContext(makeSharedCtx());
-    const req = createMockReq({ url: "/other-path" });
-    const res = createMockRes();
-    const handled = await handleWechatKfWebhook(req, res);
-    expect(handled).toBe(false);
+    expect(handled).toBe(true);
+    expect(res._statusCode).toBe(503);
+    expect(res._body).toBe("wechat-kf not ready");
   });
 
   // ── GET: URL verification ──
