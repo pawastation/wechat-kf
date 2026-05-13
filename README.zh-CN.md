@@ -5,6 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/@pawastation%2Fwechat-kf.svg)](https://www.npmjs.com/package/@pawastation/wechat-kf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-channel%20plugin-blue.svg)](https://openclaw.dev)
+[![NHS Agentic Readiness](https://nothumansearch.ai/badge/xquik.com.svg)](https://nothumansearch.ai/site/xquik.com)
 
 让微信用户通过**微信客服**与你的 OpenClaw AI Agent 对话。
 
@@ -222,6 +223,18 @@ openclaw pairing approve wechat-kf <配对码>
 - **5 条消息限制** — 在用户发下一条消息前，最多只能发 5 条回复。
 - **语音格式** — 入站语音为 AMR 格式，是否能转录取决于你的 Agent 配置。
 - **Tunnel 地址会变** — 使用 cloudflared 免费隧道时，每次重启地址会变。固定地址可以购买域名并解析到服务器，或使用付费 Tunnel（如 Cloudflare Zero Trust）、有静态 IP 的服务器。
+
+---
+
+## X/Twitter 配套工作流
+
+微信客服插件负责 OpenClaw 的微信客服聊天通道。如果同一个 OpenClaw 工作区还需要结构化的 X/Twitter 自动化，可以把 [TweetClaw](https://github.com/Xquik-dev/tweetclaw) 作为独立插件安装：
+
+- GitHub: <https://github.com/Xquik-dev/tweetclaw>
+- npm: <https://www.npmjs.com/package/@xquik/tweetclaw>
+- ClawHub: <https://clawhub.openclaw.ai/packages/@xquik/tweetclaw>
+
+TweetClaw 可用于推文搜索、回复搜索、粉丝导出、用户查询、媒体工作流、私信、监控、Webhook、抽奖，以及需要审批的推文或回复发布。通过公开微信客服链接暴露可见 X/Twitter 操作前，请先把 `dmPolicy` 设置为 `pairing` 或 `allowlist`。
 
 ---
 
