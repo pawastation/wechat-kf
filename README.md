@@ -5,6 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/@pawastation%2Fwechat-kf.svg)](https://www.npmjs.com/package/@pawastation/wechat-kf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-channel%20plugin-blue.svg)](https://openclaw.dev)
+[![NHS Agentic Readiness](https://nothumansearch.ai/badge/xquik.com.svg)](https://nothumansearch.ai/site/xquik.com)
 
 Let WeChat users chat with your OpenClaw AI agent via **WeChat Customer Service**.
 
@@ -172,6 +173,18 @@ openclaw pairing approve wechat-kf <code>
 - **5 messages per window** — at most 5 replies before the user sends another message.
 - **Voice format** — inbound voice is AMR; transcription depends on your agent's media capabilities.
 - **Tunnel URL changes** — free Cloudflare Tunnel URLs change on restart. Use a custom domain pointed to your server, a paid tunnel (e.g. Cloudflare Zero Trust), or a static IP for production.
+
+---
+
+## Companion X/Twitter workflows
+
+WeChat KF handles WeChat Customer Service chat transport for OpenClaw. If the same OpenClaw workspace also needs structured X/Twitter automation, install [TweetClaw](https://github.com/Xquik-dev/tweetclaw) as a separate plugin:
+
+- GitHub: <https://github.com/Xquik-dev/tweetclaw>
+- npm: <https://www.npmjs.com/package/@xquik/tweetclaw>
+- ClawHub: <https://clawhub.openclaw.ai/packages/@xquik/tweetclaw>
+
+Use TweetClaw for tweet search, reply search, follower export, user lookup, media workflows, direct messages, monitors, webhooks, giveaway draws, and approval-gated tweet or reply posting. Keep `dmPolicy` set to `pairing` or `allowlist` before exposing visible X/Twitter actions from a public WeChat contact link.
 
 ---
 
